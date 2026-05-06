@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用药提醒助手</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2d8cf0;
+            margin-bottom: 25px;
+        }
+
+        .add-box {
+            background: #f0f7ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .item {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #2d8cf0;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2d8cf0;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1b76d8;
+        }
+
+        .list-title {
+            font-size: 18px;
+            margin: 20px 0 10px;
+            color: #444;
+        }
+
+        .medicine-list {
+            list-style: none;
+        }
+
+        .medicine-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fafafa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #eee;
+        }
+
+        .info {
+            line-height: 1.6;
+        }
+
+        .del-btn {
+            background: #f56c6c;
+            padding: 6px 12px;
+            font-size: 14px;
+            width: auto;
+        }
+
+        .del-btn:hover {
+            background: #e55555;
+        }
+
+        .tip {
+            text-align: center;
+            color: #999;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>💊 用药提醒助手</h2>
+
+        <div class="add-box">
+            <div class="item">
+                <label>药品名称</label>
+                <input type="text" id="medName" placeholder="例如：感冒药、降压药">
+            </div>
+            <div class="item">
+                <label>服用时间</label>
+                <input type="time" id="medTime">
+            </div>
+            <div class="item">
+                <label>备注（可选）</label>
+                <input type="text" id="medNote" placeholder="饭后吃、一天一次">
+            </div>
+            <button onclick="addMedicine()">添加用药提醒</button>
+        </div>
+
+        <div class="list-title">我的用药列表</div>
+        <ul class="medicine-list" id="medList"></ul>
+
+        <div class="tip">数据自动保存在本地，关闭网页也不会丢失</div>
+    </div>
+
+    <script>
+        // 读取本地存储
+        let medicineList = JSON.parse(localStorage.getItem('medicineList')) || [];
+
+        // 页面加载渲染列表
+        window.onload = function() {
+            renderList();
+            // 开启定时检测时间
+            setInterval(checkRemind, 1000);
+        };
+
+        // 添加提醒
+        function addMedicine() {
+            const name = document.getElementById('medName').value.trim();
+            const time = document.getElementById('medTime').value;
+            const note = document.getElementById('medNote').value.trim();
+
+            if(!name || !time) {
+                alert('请填写药品名称和服用时间！');
+                return;
+            }
+
+            const obj = {
+                id: Date.now(),
+                name,
+                time,
+                note
+            };
+
+            medicineList.push(obj);
+            localStorage.setItem('medicineList', JSON.stringify(medicineList));
+            renderList();
+
+            // 清空输入
+            document.getElementById('medName').value = '';
+            document.getElementById('medTime').value = '';
+            document.getElementById('medNote').value = '';
+        }
+
+        // 渲染列表
+        function renderList() {
+            const ul = document.getElementById('medList');
+            ul.innerHTML = '';
+
+            medicineList.forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'medicine-item';
+                li.innerHTML = `
+                    <div class="info">
+                        <div><strong>${item.name}</strong></div>
+                        <div>⏰ ${item.time}</div>
+                        <div>📝 ${item.note || '无备注'}</div>
+                    </div>
+                    <button class="del-btn" onclick="delMedicine(${item.id})">删除</button>
+                `;
+                ul.appendChild(li);
+            });
+        }
+
+        // 删除提醒
+        function delMedicine(id) {
+            medicineList = medicineList.filter(item => item.id !== id);
+            localStorage.setItem('medicineList', JSON.stringify(medicineList));
+            renderList();
+        }
+
+        // 检测时间 弹窗提醒
+        function checkRemind() {
+            const now = new Date();
+            const nowTime = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+
+            medicineList.forEach(item => {
+                if(item.time === nowTime) {
+                    alert(`🔔 用药时间到！\n药品：${item.name}\n备注：${item.note || '无'}`);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

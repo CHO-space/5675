@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>疫苗接种时间表</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background-color: #f0f7ff;
+            padding: 20px 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 80, 180, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1976d2;
+            margin-bottom: 30px;
+            font-size: 26px;
+        }
+
+        .intro {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            color: #2c5282;
+            line-height: 1.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #cce0f5;
+            padding: 12px 10px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        th {
+            background-color: #1976d2;
+            color: #fff;
+            font-weight: normal;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f5f9ff;
+        }
+
+        .tip {
+            margin-top: 25px;
+            padding: 15px;
+            background: #fff8e1;
+            border-radius: 10px;
+            color: #856404;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px 15px;
+            }
+            th, td {
+                padding: 10px 5px;
+                font-size: 13px;
+            }
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 儿童疫苗接种时间表</h1>
+
+        <div class="intro">
+            本表为国家免疫规划一类免费疫苗，按宝宝标准接种月龄整理，方便家长对照查看。
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>接种月龄/年龄</th>
+                    <th>疫苗名称</th>
+                    <th>预防疾病</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>出生24小时内</td>
+                    <td>乙肝疫苗第1针、卡介苗</td>
+                    <td>乙肝、结核病</td>
+                </tr>
+                <tr>
+                    <td>1月龄</td>
+                    <td>乙肝疫苗第2针</td>
+                    <td>乙型肝炎</td>
+                </tr>
+                <tr>
+                    <td>2月龄</td>
+                    <td>脊灰灭活疫苗第1针</td>
+                    <td>脊髓灰质炎</td>
+                </tr>
+                <tr>
+                    <td>3月龄</td>
+                    <td>脊灰减毒第2针、百白破第1针</td>
+                    <td>脊灰、百日咳、白喉、破伤风</td>
+                </tr>
+                <tr>
+                    <td>4月龄</td>
+                    <td>脊灰减毒第3针、百白破第2针</td>
+                    <td>脊灰、百日咳、白喉、破伤风</td>
+                </tr>
+                <tr>
+                    <td>5月龄</td>
+                    <td>百白破第3针</td>
+                    <td>百日咳、白喉、破伤风</td>
+                </tr>
+                <tr>
+                    <td>6月龄</td>
+                    <td>乙肝第3针、A群流脑多糖第1针</td>
+                    <td>乙肝、流行性脑脊髓膜炎</td>
+                </tr>
+                <tr>
+                    <td>8月龄</td>
+                    <td>麻腮风第1针、乙脑减毒第1针</td>
+                    <td>麻疹、腮腺炎、风疹、乙型脑炎</td>
+                </tr>
+                <tr>
+                    <td>9月龄</td>
+                    <td>A群流脑多糖第2针</td>
+                    <td>流脑</td>
+                </tr>
+                <tr>
+                    <td>18月龄</td>
+                    <td>百白破加强、麻腮风第2针、甲肝减毒</td>
+                    <td>百日咳白喉破伤风、麻腮风、甲肝</td>
+                </tr>
+                <tr>
+                    <td>2岁</td>
+                    <td>乙脑减毒第2针</td>
+                    <td>乙型脑炎</td>
+                </tr>
+                <tr>
+                    <td>3岁</td>
+                    <td>A群C群流脑多糖第1针</td>
+                    <td>流行性脑脊髓膜炎</td>
+                </tr>
+                <tr>
+                    <td>4岁</td>
+                    <td>脊灰疫苗加强</td>
+                    <td>脊髓灰质炎</td>
+                </tr>
+                <tr>
+                    <td>6岁</td>
+                    <td>白破二联、A群C群流脑第2针</td>
+                    <td>白喉、破伤风、流脑</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="tip">
+            💡 温馨提示：<br>
+            1. 感冒发烧可顺延接种，无需重新开始；<br>
+            2. 水痘、手足口、肺炎等为二类自费疫苗，可自愿接种；<br>
+            3. 最终以当地社区接种门诊安排为准。
+        </div>
+    </div>
+</body>
+</html>

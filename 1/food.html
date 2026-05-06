@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>食物热量大全查询</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:微软雅黑,sans-serif;}
+        body{background:#f5f7fa;padding:20px;}
+        .wrap{max-width:550px;margin:0 auto;background:#fff;border-radius:16px;padding:25px;box-shadow:0 4px 15px rgba(0,0,0,0.08);}
+        h2{text-align:center;color:#2d8cf0;margin-bottom:20px;}
+        #search{width:100%;padding:13px 16px;border:1px solid #ddd;border-radius:10px;font-size:16px;margin-bottom:20px;outline:none;}
+        #search:focus{border-color:#2d8cf0;}
+        .item{padding:13px 8px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;}
+        .food-name{color:#333;font-size:15px;}
+        .food-cal{color:#e53e3e;font-weight:bold;}
+        .tip{text-align:center;color:#999;margin-top:15px;font-size:14px;}
+        .empty{text-align:center;padding:30px;color:#999;}
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <h2>🍽️ 食物热量大全查询</h2>
+        <input type="text" id="search" placeholder="输入食物名称：米饭、苹果、牛肉、奶茶..." oninput="searchFood()">
+        <div id="list"></div>
+        <div class="tip">单位：每100克 千卡(kcal)</div>
+    </div>
+
+<script>
+// 超全食物热量数据库
+const foodData = [
+    // 主食类
+    {name:"白米饭",cal:116},
+    {name:"糙米饭",cal:110},
+    {name:"馒头",cal:286},
+    {name:"花卷",cal:211},
+    {name:"面条(熟)",cal:130},
+    {name:"方便面",cal:473},
+    {name:"燕麦片",cal:389},
+    {name:"玉米",cal:106},
+    {name:"红薯",cal:86},
+    {name:"紫薯",cal:70},
+    {name:"土豆",cal:77},
+    {name:"芋头",cal:56},
+    {name:"小米粥",cal:46},
+    {name:"全麦面包",cal:250},
+    {name:"油条",cal:388},
+
+    // 水果类
+    {name:"苹果",cal:52},
+    {name:"香蕉",cal:91},
+    {name:"橙子",cal:47},
+    {name:"橘子",cal:43},
+    {name:"草莓",cal:32},
+    {name:"西瓜",cal:25},
+    {name:"芒果",cal:60},
+    {name:"榴莲",cal:147},
+    {name:"葡萄",cal:69},
+    {name:"火龙果",cal:51},
+    {name:"猕猴桃",cal:61},
+    {name:"梨",cal:51},
+    {name:"桃子",cal:42},
+    {name:"菠萝",cal:48},
+    {name:"荔枝",cal:70},
+    {name:"龙眼",cal:73},
+
+    // 蔬菜类
+    {name:"黄瓜",cal:16},
+    {name:"西红柿",cal:18},
+    {name:"西兰花",cal:34},
+    {name:"菠菜",cal:28},
+    {name:"生菜",cal:15},
+    {name:"白菜",cal:17},
+    {name:"冬瓜",cal:12},
+    {name:"苦瓜",cal:20},
+    {name:"胡萝卜",cal:41},
+    {name:"芹菜",cal:16},
+    {name:"金针菇",cal:32},
+    {name:"香菇",cal:26},
+    {name:"青椒",cal:23},
+    {name:"茄子",cal:23},
+
+    // 肉蛋类
+    {name:"鸡蛋",cal:143},
+    {name:"鹌鹑蛋",cal:160},
+    {name:"鸡胸肉",cal:118},
+    {name:"牛肉(瘦)",cal:125},
+    {name:"猪肉(瘦)",cal:143},
+    {name:"五花肉",cal:395},
+    {name:"鱼肉",cal:110},
+    {name:"虾",cal:93},
+    {name:"鸡腿",cal:181},
+    {name:"鸭肉",cal:240},
+
+    // 奶饮品类
+    {name:"纯牛奶",cal:54},
+    {name:"无糖酸奶",cal:70},
+    {name:"全脂酸奶",cal:90},
+    {name:"可乐",cal:42},
+    {name:"雪碧",cal:46},
+    {name:"奶茶(全糖)",cal:150},
+    {name:"奶茶(无糖)",cal:80},
+    {name:"咖啡(黑咖啡)",cal:5},
+
+    // 零食油炸类
+    {name:"薯片",cal:536},
+    {name:"饼干",cal:450},
+    {name:"巧克力",cal:546},
+    {name:"蛋糕",cal:348},
+    {name:"炸鸡",cal:270},
+    {name:"薯条",cal:298},
+    {name:"辣条",cal:350},
+
+    // 豆制品
+    {name:"豆腐",cal:85},
+    {name:"豆干",cal:140},
+    {name:"豆浆",cal:30},
+    {name:"腐竹",cal:457}
+];
+
+function searchFood(){
+    let key = document.getElementById("search").value.trim();
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+
+    if(key === "") return;
+
+    let result = foodData.filter(item => item.name.includes(key));
+
+    if(result.length === 0){
+        list.innerHTML = '<div class="empty">未找到该食物</div>';
+        return;
+    }
+
+    result.forEach(item => {
+        list.innerHTML += `
+        <div class="item">
+            <span class="food-name">${item.name}</span>
+            <span class="food-cal">${item.cal} 千卡/100g</span>
+        </div>
+        `;
+    });
+}
+</script>
+</body>
+</html>

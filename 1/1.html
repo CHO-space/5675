@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医学健康科普平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        :root {
+            --main: #349875;
+            --bg: #f5f7fa;
+            --white: #fff;
+            --text: #333;
+            --gray: #888;
+            --line: #eee;
+            --hover: #eaf6f2;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .top-nav {
+            width: 100%;
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            padding: 0 40px;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .nav-wrap {
+            max-width: 1300px;
+            margin: 0 auto;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--main);
+            cursor: pointer;
+        }
+        .nav-list a {
+            text-decoration: none;
+            color: var(--text);
+            margin-left: 30px;
+            font-size: 15px;
+            padding: 8px 5px;
+            position: relative;
+        }
+        .nav-list a:hover {
+            color: var(--main);
+        }
+        .nav-list a.active {
+            color: var(--main);
+        }
+        .nav-list a.active::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--main);
+        }
+
+        .main-wrap {
+            max-width: 1300px;
+            margin: 30px auto;
+            display: flex;
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .left-side {
+            width: 240px;
+            background: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            height: fit-content;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+        .side-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--line);
+        }
+        .side-item {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+        .side-item:hover {
+            background: var(--hover);
+            color: var(--main);
+        }
+        .side-item.active {
+            background: var(--main);
+            color: #fff;
+        }
+
+        .right-main {
+            flex: 1;
+        }
+
+        .banner {
+            width: 100%;
+            height: 260px;
+            background: linear-gradient(135deg, #349875, #57b996);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            margin-bottom: 30px;
+            padding: 0 20px;
+            text-align: center;
+        }
+        .banner h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .banner p {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 800px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        .section-title::before {
+            content: "";
+            width: 4px;
+            height: 20px;
+            background: var(--main);
+            margin-right: 10px;
+            border-radius: 2px;
+        }
+
+        .article-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .article-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            transition: 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .article-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .article-card img {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+        }
+        .article-info {
+            padding: 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .article-info h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: var(--text);
+            transition: 0.3s;
+        }
+        .article-card:hover .article-info h3 {
+            color: var(--main);
+        }
+        .article-info p {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        .article-meta {
+            font-size: 12px;
+            color: var(--gray);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .rumor-row {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 40px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--main) var(--line);
+        }
+        .rumor-row::-webkit-scrollbar {
+            height: 6px;
+        }
+        .rumor-row::-webkit-scrollbar-track {
+            background: var(--line);
+            border-radius: 3px;
+        }
+        .rumor-row::-webkit-scrollbar-thumb {
+            background: var(--main);
+            border-radius: 3px;
+        }
+        .rumor-card {
+            min-width: 280px;
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            border-top: 4px solid var(--main);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            transition: 0.3s;
+        }
+        .rumor-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .rumor-card strong {
+            color: var(--main);
+            font-size: 15px;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .rumor-card .rumor-text {
+            font-size: 13px;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+        .rumor-card .truth-text {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+        .tool-card {
+            background: var(--white);
+            text-align: center;
+            padding: 25px 10px;
+            border-radius: 12px;
+            transition: 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            cursor: pointer;
+            position: relative;
+        }
+        .tool-card:hover {
+            background: var(--main);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+        .tool-card::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text);
+            color: var(--white);
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            opacity: 0;
+            transition: 0.3s;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .tool-card:hover::after {
+            opacity: 1;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--gray);
+            font-size: 14px;
+            background: var(--white);
+            border-top: 1px solid var(--line);
+        }
+        .footer p {
+            margin-bottom: 8px;
+        }
+        .footer .disclaimer {
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        @media (max-width:768px) {
+            .top-nav { padding: 0 20px; }
+            .nav-list a { margin-left: 15px; font-size: 14px; }
+            .main-wrap { flex-direction: column; }
+            .left-side { width: 100%; display: flex; overflow-x: auto; padding: 15px 20px; gap: 10px; }
+            .side-title { margin-bottom: 0; border-bottom: none; padding-right: 15px; align-self: center; }
+            .side-item { white-space: nowrap; margin-bottom: 0; }
+            .article-grid { grid-template-columns: 1fr; }
+            .tool-grid { grid-template-columns: repeat(2,1fr); }
+            .banner h1 { font-size: 28px; }
+            .banner p { font-size: 14px; }
+            .section-title { font-size: 20px; }
+        }
+
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body>
+<div class="top-nav">
+    <div class="nav-wrap">
+        <div class="logo" onclick="showAll()">医健科普平台</div>
+        <div class="nav-list">
+            <a href="index.html" class="active">首页</a>
+            <a href="#article">疾病科普</a>
+            <a href="#rumor">健康辟谣</a>
+            <a href="#tool">健康工具</a>
+            <a href="#footer">关于我们</a>
+        </div>
+    </div>
+</div>
+
+<div class="main-wrap">
+    <div class="left-side">
+        <div class="side-title">科普分类</div>
+        <div class="side-item active" onclick="filterCategory('all')">全部科普</div>
+        <div class="side-item" onclick="filterCategory('internal')">内科疾病</div>
+        <div class="side-item" onclick="filterCategory('maternal')">妇幼健康</div>
+        <div class="side-item" onclick="filterCategory('elderly')">老年养生</div>
+        <div class="side-item" onclick="filterCategory('firstaid')">急救常识</div>
+        <div class="side-item" onclick="filterCategory('diet')">饮食营养</div>
+        <div class="side-item" onclick="filterCategory('mental')">心理健康</div>
+    </div>
+
+    <div class="right-main">
+        <div class="banner" id="home">
+            <h1>科学医学科普 远离健康谣言</h1>
+            <p>专业医生审核内容，为您提供靠谱易懂的健康知识，守护全家身心健康</p>
+        </div>
+
+        <h2 class="section-title" id="article">精选科普</h2>
+        <div class="article-grid" id="article-list">
+            <!-- 内科疾病（3篇） -->
+            <a href="article1.html" class="article-card" data-category="internal">
+                <img src="https://picsum.photos/200/200?random=1">
+                <div class="article-info">
+                    <div>
+                        <h3>高血压居家调理指南</h3>
+                        <p>饮食、作息、运动全方位指导，平稳控制血压，远离并发症困扰。</p>
+                    </div>
+                    <div class="article-meta">
+                        <span>内科疾病</span>
+                    </div>
+                </div>
+            </a>
+            <a href="article7.html" class="article-card" data-category="internal">
+                <img src="https://picsum.photos/200/200?random=7">
+                <div class="article-info">
+                    <div>
+                        <h3>冠心病日常预防要点</h3>
+                        <p>合理饮食、适度运动，规避冠心病高发因素，守护心血管健康。</p>
+                    </div>
+                    <div class="article-meta">
+                        <span>内科疾病</span>
+                    </div>
+                </div>
+            </a>
+            <a href="article8.html" class="article-card" data-category="internal">
+                <img src="https://picsum.photos/200/200?random=8">
+                <div class="article-info">
+                    <div>
+                        <h3>慢性胃炎饮食调理方法</h3>
+                        <p>避开刺激食物，规律饮食，缓解胃部不适，促进胃黏膜修复。</p>
+                    </div>
+                    <div class="article-meta">
+                        <span>内科疾病</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 妇幼健康（3篇） -->
+            <a href="article2.html" class="article-card" data-category="maternal">
+                <img src="https://picsum.photos/200/200?random=2">
+                <div class="article-info">
+                    <div>
+                        <h3>儿童换季感冒护理</h3>
+                        <p>科学物理护理，减少用药，守护孩子健康，应对换季感冒高发期。</p>
+                    </div>
+                    <div class="article-meta">
+                        <span>妇幼健康</span>
+                    </div>
+                </div>
+            </a>
+            <a href="article9.html" class="article-card" data-category="maternal">
+                <img src="https://picsum.photos/200/200?random=9">
+                <div class="article-info">
+                    <div>
+                        <h3>孕期营养补充指南</h3>
+                        <p>孕期叶酸、铁、钙补充要点，助力胎儿健康发育，保障孕妇体质。</p>
+                    </div>
+                    <div class="article-meta">
+                        <span>妇幼健康</span>
+                    </div>
+                </div>
+            </a>
+            <a href="article10.html" class="article-card" data-category="maternal">
+                <img src="https://picsum.photos/200/200?random=10">
+                <div class="article-info">
+                    <div>
+                        <h3>婴幼儿辅食添加技巧</h3>
+                        <p>6个月+宝宝辅食添加顺序、用量，避开过敏风险，保证营养均衡。</p>
+                    </div>
+                    <div class="article-meta">
+                        <span>妇幼健康</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 饮食营养（3篇） -->
+            <a href="article3.html" class="article-card" data-category="diet">
+                <img src="https://picsum.photos/200/200?random=3">
+                <div class="article-info">
+                    <div>
+                        <h3>糖尿病饮食禁忌</h3>
+                        <p>哪些能吃、哪些少吃，一目了然，科学控糖从饮食开始。</p>
+                    </div>
+                    <div class="article-meta">
+                        <span>饮食营养</span>
+                    </div>
+                </div>
+            </a>
+            <a href="article11.html" class="article-card" data-category="diet">
+                <img src="https://picsum.photos/200/200?random=11">
+                <div class="article-info">
+                    <div>
+                        <h3>日常补钙最佳食物推荐</h3>
+                        <p>不靠钙片，通过天然食物补钙，适合老人、儿童、孕妇等各类人群。</p>
+                    </div>
+                    <div class="article-meta">
+                        <span>饮食营养</span>
+                    </div>
+                </div>
+            </a>
+            <a href="article12.html" class="article-card" data-category="diet">
+                <img src="https://picsum.photos/200/200?random=12">
+                <div class="article-info">
+                    <div>
+                        <h3>减脂期健康饮食方案</h3>
+                        <p>低卡、高纤维、饱腹感强，不节食、不挨饿，科学减脂更健康。</p>
+                    </div>
+                    <div class="article-meta">
+                        <span>饮食营养</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 急救常识（3篇） -->
+            <a href="article4.html" class="article-card" data-category="firstaid">
+                <img src="https://picsum.photos/200/200?random=4">
+                <div class="article-info">
+                    <div>
+                        <h3>日常急救必备知识</h3>
+                        <p>噎食、晕倒、外伤基础急救方法教学，关键时刻能救命。</p>
+                    </div>
+                    <div class="article-meta">
+                        <span>急救常识</span>
+                    </div>
+                </div>
+            </a>
+            <a href="article13.html" class="article-card" data-category="firstaid">
+                <img src="https://picsum.photos/200/200?random=13">
+                <div class="article-info">
+                    <div>
+                        <h3>烧烫伤应急处理方法</h3>
+                        <p>牢记“冲、脱、泡、盖、送”五步，减轻烧烫伤伤害，避免二次感染。</p>
+                    </div>
+                    <div class="article-meta">
+                        <span>急救常识</span>
+                    </div>
+                </div>
+            </a>
+            <a href="article14.html" class="article-card" data-category="firstaid">
+                <img src="https://picsum.photos/200/200?random=14">
+                <div class="article-info">
+                    <div>
+                        <h3>中暑急救正确操作</h3>
+                        <p>快速降温、补充水分，区分轻度与重度中暑，避免延误救治。</p>
+                    </div>
+                    <div class="article-meta">
+                        <span>急救常识</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 老年养生（3篇） -->
+            <a href="article5.html" class="article-card" data-category="elderly">
+                <img src="https://picsum.photos/200/200?random=5">
+                <div class="article-info">
+                    <div>
+                        <h3>老年人冬季养生技巧</h3>
+                        <p>保暖、饮食、运动注意事项，助力老年人安稳过冬。</p>
+                    </div>
+                    <div class="article-meta">
+                        <span>老年养生</span>
+                    </div>
+                </div>
+            </a>
+            <a href="article15.html" class="article-card" data-category="elderly">
+                <img src="https://picsum.photos/200/200?random=15">
+                <div class="article-info">
+                    <div>
+                        <h3>老年人防跌倒实用指南</h3>
+                        <p>居家环境改造、日常活动注意事项，降低老年人跌倒风险。</p>
+                    </div>
+                    <div class="article-meta">
+                        <span>老年养生</span>
+                    </div>
+                </div>
+            </a>
+            <a href="article16.html" class="article-card" data-category="elderly">
+                <img src="https://picsum.photos/200/200?random=16">
+                <div class="article-info">
+                    <div>
+                        <h3>老年人记忆力提升方法</h3>
+                        <p>简单易操作的脑力训练、饮食调理，延缓记忆力衰退。</p>
+                    </div>
+                    <div class="article-meta">
+                        <span>老年养生</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 心理健康（3篇） -->
+            <a href="article6.html" class="article-card" data-category="mental">
+                <img src="https://picsum.photos/200/200?random=6">
+                <div class="article-info">
+                    <div>
+                        <h3>职场人心理压力缓解方法</h3>
+                        <p>简单易操作的减压技巧，调节情绪，保持良好心态。</p>
+                    </div>
+                    <div class="article-meta">
+                        <span>心理健康</span>
+                    </div>
+                </div>
+            </a>
+            <a href="article17.html" class="article-card" data-category="mental">
+                <img src="https://picsum.photos/200/200?random=17">
+                <div class="article-info">
+                    <div>
+                        <h3>青少年焦虑情绪调节技巧</h3>
+                        <p>缓解学业、社交压力，引导青少年正确应对焦虑，保持积极心态。</p>
+                    </div>
+                    <div class="article-meta">
+                        <span>心理健康</span>
+                    </div>
+                </div>
+            </a>
+            <a href="article18.html" class="article-card" data-category="mental">
+                <img src="https://picsum.photos/200/200?random=18">
+                <div class="article-info">
+                    <div>
+                        <h3>老年人孤独感缓解方法</h3>
+                        <p>通过兴趣培养、家人陪伴，帮助老年人摆脱孤独，保持心理健康。</p>
+                    </div>
+                    <div class="article-meta">
+                        <span>心理健康</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <h2 class="section-title" id="rumor">权威辟谣专区</h2>
+        <div class="rumor-row">
+            <div class="rumor-card">
+                <strong>谣言：喝醋能软化血管</strong>
+                <p class="rumor-text">网络传言，每天喝醋能软化血管，预防心脑血管疾病。</p>
+                <p class="truth-text">真相：食醋进入人体后会被胃酸中和代谢，无法直达血管，过量饮用反而会刺激胃黏膜。</p>
+            </div>
+            <div class="rumor-card">
+                <strong>谣言：凌晨排毒必须早睡</strong>
+                <p class="rumor-text">传言人体有固定排毒时辰，凌晨1-3点排毒，必须熬夜不睡。</p>
+                <p class="truth-text">真相：人体新陈代谢是持续进行的，不存在固定时辰排毒规律。</p>
+            </div>
+            <div class="rumor-card">
+                <strong>谣言：输液比吃药好得快</strong>
+                <p class="rumor-text">很多人认为生病后输液能快速见效，无论轻重都选择输液。</p>
+                <p class="truth-text">真相：盲目输液会增加耐药性和不良反应风险，能口服不输液。</p>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="tool">实用健康工具</h2>
+        <div class="tool-grid">
+            <div class="tool-card" data-tip="计算身体质量指数，判断体重是否标准" onclick="location.href=">BMI 计算器</div>
+            <div class="tool-card" data-tip="设置用药时间，避免忘记服药" onclick="location.href=">用药提醒</div>
+            <div class="tool-card" data-tip="查询各类疫苗接种时间及注意事项" onclick="location.href=">疫苗时间表</div>
+            <div class="tool-card" data-tip="查询各类食物热量，辅助饮食管理" onclick="location.href=">热量查询</div>
+        </div>
+    </div>
+</div>
+
+<div class="footer" id="footer">
+    <p>医学健康科普平台 © 2025 版权所有</p>
+    <p>所有内容均由专业医生审核，仅供科普参考，不替代专业诊疗建议</p>
+    <p class="disclaimer">免责声明：本站不提供诊疗服务，患病请及时前往正规医院就诊</p>
+</div>
+
+<script>
+// 分类筛选功能
+function filterCategory(category) {
+    const articles = document.querySelectorAll('.article-card');
+    const items = document.querySelectorAll('.side-item');
+    
+    // 切换选中高亮
+    items.forEach(i => i.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    // 筛选显示
+    articles.forEach(article => {
+        if (category === 'all' || article.dataset.category === category) {
+            article.style.display = 'flex';
+        } else {
+            article.style.display = 'none';
+        }
+    });
+}
+
+// 显示全部
+function showAll() {
+    filterCategory('all');
+}
+</script>
+
+</body>
+</html>
